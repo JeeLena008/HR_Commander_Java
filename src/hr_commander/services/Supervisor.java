@@ -141,9 +141,9 @@ public class Supervisor {
         return list;
     }
 
-    // ========================================
-    // 🌲 RECURSIVE CHAIN OF COMMAND (Use Case)
-    // ========================================
+    // ==============================
+    // 🌲 RECURSIVE CHAIN OF COMMAND
+    // ==============================
 
     /**
      * Recursive method to find the ultimate operational head (top of the pyramid).

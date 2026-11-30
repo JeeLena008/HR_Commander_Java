@@ -24,11 +24,12 @@ application-*.yaml
 # 2. BAZA PODATAKA, EXCEL, TABELE I SQL SKRIPTE
 # ==============================================================================
 *.sql
+!SQL_Scripts/
+!SQL_Scripts/*.sql
 *.dump
 *.db
 *.sqlite
 *.sqlite3
-SQL_Scripts/
 baza_zaposlenih.csv
 
 # ==============================================================================
