@@ -26,6 +26,8 @@ public abstract class Employee {
     private static int idCounter = 1000;//Brojac za ID
     protected Integer managerId;
     protected boolean isLegalSignatory = false;
+    protected Integer jobId;
+    protected Integer reportsToPositionId;
     protected Integer deputyId;
     protected boolean isOnLeave = false;
 
@@ -218,12 +220,28 @@ public abstract class Employee {
         this.managerId = managerId;
     }
 
-    public boolean isLegalSignatory(){
+    public boolean isLegalSignatory() {
         return isLegalSignatory;
     }
 
     public void setLegalSignatory(boolean legalSignatory) {
         this.isLegalSignatory = legalSignatory;
+    }
+
+    public Integer getJobId() {
+        return jobId;
+    }
+
+    public void setJobId(Integer jobId) {
+        this.jobId = jobId;
+    }
+
+    public Integer getReportsToPositionId() {
+        return reportsToPositionId;
+    }
+
+    public void setReportsToPositionId(Integer reportsToPositionId) {
+        this.reportsToPositionId = reportsToPositionId;
     }
 
     public Integer getDeputyId() {

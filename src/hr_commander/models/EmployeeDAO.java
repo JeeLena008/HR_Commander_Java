@@ -60,7 +60,7 @@ public class EmployeeDAO {
     public ArrayList<Employee> getAllEmployeesFromDB() {
         ArrayList<Employee> list = new ArrayList<>();
 
-        String query = "SELECT e.*, j.position_name FROM employees e " +
+        String query = "SELECT e.*, j.position_name, j.reports_to_position_id FROM employees e " +
                 "LEFT JOIN job_positions j ON e.job_id = j.id " +
                 "WHERE e.is_active = 1";
 
@@ -105,7 +105,8 @@ public class EmployeeDAO {
                 emp.setTachographCardExpiry(toLocalDate(rs.getDate("tachograph_card_expiry")));
 
                 emp.setManagerId(rs.getObject("manager_id") != null ? rs.getInt("manager_id") : null);
-
+                emp.setJobId(rs.getObject("job_id") !=null ? rs.getInt("job_id") : null);
+                emp.setReportsToPositionId(rs.getObject("reports_to_position_id") != null ? rs.getInt("reports_to_position_id") : null);
                 emp.setLegalSignatory(rs.getBoolean("is_legal_signatory"));
 
                 list.add(emp);

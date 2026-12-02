@@ -141,69 +141,82 @@ public class Supervisor {
         return list;
     }
 
-    // ==============================
-    // 🌲 RECURSIVE CHAIN OF COMMAND
-    // ==============================
+    // ===============================
+    // HIERARCHY & CHAIN OF COMMAND
+    // ===============================
 
     /**
-     * Recursive method to find the ultimate operational head (top of the pyramid).
-     *
-     * @param current current employee
-     * @return ultimate boss at the top
+     * Resolves the direct manager using enterprise systematization (job roles)
+     * with manual override support.
+     * @param targetEmployee employee for whom we resolve the direct manager
+     * @return direct manager
      */
-    public Employee getUltimateBoss(Employee current){
-        if (current.getManagerId() == null || current.getManagerId().equals(current.getEmployeeId())){
-            return current;
-        }
+
+public Employee getDirectBoss(Employee targetEmployee){
+
+    if (targetEmployee.getManagerId() != null){
         for (Employee potentialBoss : this.staffList){
-            if(potentialBoss.getEmployeeId() == current.getManagerId()){
-
-                if (potentialBoss.getManagerId() != null && potentialBoss.getManagerId().equals(current.getEmployeeId())){
-                    return potentialBoss;
-                }
-
-                return getUltimateBoss(potentialBoss);
+            if (potentialBoss.getEmployeeId() == targetEmployee.getManagerId()){
+                return potentialBoss;
             }
         }
-        return current;
     }
-    // ============================
-    // DELEGATION ENGINE (Use Case)
-    // ============================
-
+    if (targetEmployee.getReportsToPositionId() != null){
+        for (Employee potentialBoss : this.staffList){
+            if (potentialBoss.getJobId() != null && potentialBoss.getJobId().equals(targetEmployee.getReportsToPositionId())){
+                return potentialBoss;
+            }
+        }
+    }
+    return targetEmployee;
+}
     /**
-     * Resolves the actual acting manager. If the direct manager is on sick leave
-     * or vacation, automatically routes approval to their designated deputy or higher boss.
+     * Finds the ultimate operational head (top of the company pyramid).
      *
+     * @param current employee from whom we climb the ladder
+     * @return ultimate boss at the very top
+     */
+
+    public Employee getUltimateBoss(Employee current){
+        Employee boss = getDirectBoss(current);
+
+
+        // If the employee is their own boss, we reached the ceiling
+        if (boss.getEmployeeId() == current.getEmployeeId()){
+            return current;
+        }
+
+       // Climb to the next step
+        return getUltimateBoss(boss);
+    }
+    /**
+     * Resolves the active acting manager. If the direct manager is on sick leave
+     * or vacation, automatically routes approval to their designated deputy or climbs up.
      *
      * @param targetEmployee employee requesting approval
      * @return active acting manager
      */
-    public  Employee getActingBoss(Employee targetEmployee){
-        Employee directBoss = null;
-        for (Employee e : this.staffList){
-            if (e.getEmployeeId() == targetEmployee.getManagerId()){
-                directBoss = e;
-                break;
-            }
-        }
-        if (directBoss == null) return targetEmployee;
+
+    public Employee getActingBoss(Employee targetEmployee){
+        //Find direct boss through our clean systematizatiion
+        Employee directBoss = getDirectBoss(targetEmployee);
 
         if (!directBoss.isOnLeave()){
             return directBoss;
         }
-        System.out.println("INFO: Šef [" + directBoss.getFullName() + "] je na odsustvu/bolovanju! Tražim zamenu...");
+        System.out.println("INFO: Šef [" + directBoss.getFullName() + "] je na odsustvu/bolovanju! Trazim zamenu...");
 
+        //Check if there is an active deputy assigned
         if (directBoss.getDeputyId() != null){
-            for (Employee deputy : this.staffList){
+            for (Employee deputy :this.staffList){
                 if (deputy.getEmployeeId() == directBoss.getDeputyId() && !deputy.isOnLeave()){
                     return deputy;
                 }
             }
         }
+        //Fallback: If no deputy available, climb to the ultimate boss
         return getUltimateBoss(directBoss);
     }
-
 
 
 }
