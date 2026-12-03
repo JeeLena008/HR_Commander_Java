@@ -187,16 +187,22 @@ public class TestUnit {
             System.out.println("  -> " + e.getFullName() + " | Preostalo starog odmora: " + e.getOldVacation() + "dana!");
 
         }
-        // ====================================
-        // TEST: REKURZIVNI LANAC KOMANDOVANJA
-        // ====================================
+        //=====================================
+        //TEST: SISTEMATIZACIJA I HIJEARHIJA
+        //=====================================
 
-        System.out.println("\n--- TEST: KO JE GLAVNI ŠEF ZA TASIĆA? ---");
+        System.out.println("\n--- TEST: KO SU ŠEFOVI ZA TASIĆA? ---");
 
-        Employee vrhovniŠef = supervisor.getUltimateBoss(radnik);
+        Employee direktniSef = supervisor.getDirectBoss(radnik);
 
-        System.out.println("Radnik: " + radnik.getFullName() + "(Vozač)");
-        System.out.println("Vrhovni operativni šef iznad njega je: " + vrhovniŠef.getFullName() + "(" + vrhovniŠef.getJobPosition() + ")!");
+        Employee vrhovniSef = supervisor.getUltimateBoss(radnik);
+
+        System.out.println("Radnik: " + radnik.getFullName() + " (" + radnik.getJobPosition() + ") ");
+        System.out.println(" -> 1. Direktni šef po sistematizaciji: " + direktniSef.getFullName() + " (" + direktniSef.getJobPosition() + ") ");
+        System.out.println(" -> 2. Vrhovni šef na krovu firme: " + vrhovniSef.getFullName() + " (" + vrhovniSef.getJobPosition() + ") ");
+
+
+
 
         // ========================================================
         // TEST USE CASE: ŠEF JE NA BOLOVANJU, KO GA MENJA?
