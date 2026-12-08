@@ -88,7 +88,7 @@ public class TestUnit {
         // ========================================================
         // 🏖️ TEST: UPIS GODIŠNJEG ODMORA U BAZU (SQL INSERT)
         // ========================================================
-      System.out.println("\n--- TESTIRAMO UPIS ODMORA U MYSQL BAZU ---");
+        System.out.println("\n--- TESTIRAMO UPIS ODMORA U MYSQL BAZU ---");
 
         VacationRecord odmor = new VacationRecord(
                 1,
@@ -103,21 +103,21 @@ public class TestUnit {
         //=========================================
         //AUTOMATSKI OBRAČUN DANA I ROKOVA ODMORA
         //=========================================
-            System.out.println("\n--- PROVERA SMART KALKULATORA (06.10. - 26.10.) ---");
+        System.out.println("\n--- PROVERA SMART KALKULATORA (06.10. - 26.10.) ---");
 
-            //RADNIK IDE NA ODMOR OD 06.10.2026. DO 26.10.2026.
-            //NEMA RUČNOG UNOSA BROJA DANA - JAVA RAČUNA SAMA
-            VacationRecord testOdmor = new VacationRecord(
-                    1,
-                    LocalDate.of(2026, 10, 6),
-                    LocalDate.of(2026, 10, 26),
-                    "NEW"
-            );
-            System.out.println("Prvi dan odmora: " + testOdmor.getFormattedDate(testOdmor.getStartDate()));
-            System.out.println("Poslednji dan odmora: " + testOdmor.getFormattedDate(testOdmor.getEndDate()));
-            System.out.println("AUTOMATSKI IZRAČUNATO RADNIH DANA: " + testOdmor.getWorkingDaysUsed() + "dana");
-            System.out.println("ZAKONSKI DATUM REŠENJA (15 DANA PRE): " + testOdmor.getFormattedDate(testOdmor.getDecisionDate()));
-            System.out.println("DUŽNOST JAVLJANJA NA RAD (PRVI RADNI DAN): " + testOdmor.getFormattedDate(testOdmor.getReturnToWorkDate()));
+        //RADNIK IDE NA ODMOR OD 06.10.2026. DO 26.10.2026.
+        //NEMA RUČNOG UNOSA BROJA DANA - JAVA RAČUNA SAMA
+        VacationRecord testOdmor = new VacationRecord(
+                1,
+                LocalDate.of(2026, 10, 6),
+                LocalDate.of(2026, 10, 26),
+                "NEW"
+        );
+        System.out.println("Prvi dan odmora: " + testOdmor.getFormattedDate(testOdmor.getStartDate()));
+        System.out.println("Poslednji dan odmora: " + testOdmor.getFormattedDate(testOdmor.getEndDate()));
+        System.out.println("AUTOMATSKI IZRAČUNATO RADNIH DANA: " + testOdmor.getWorkingDaysUsed() + "dana");
+        System.out.println("ZAKONSKI DATUM REŠENJA (15 DANA PRE): " + testOdmor.getFormattedDate(testOdmor.getDecisionDate()));
+        System.out.println("DUŽNOST JAVLJANJA NA RAD (PRVI RADNI DAN): " + testOdmor.getFormattedDate(testOdmor.getReturnToWorkDate()));
 
         // =========================================================================
         // TESTIRAMO SKIDANJE DANA: ZAKON VS INTERNI DOGOVOR FIRME
@@ -134,7 +134,7 @@ public class TestUnit {
         System.out.println(" Radnik: " + radnik.getFullName());
         System.out.println("POČETNO STANJE -> Stari: " + radnik.getOldVacation() + "dana | Novi: " + radnik.getNewVacation() + "dana (Ukupno: 25)");
 
-        radnik.deductVacationDays(testOdmor.getWorkingDaysUsed(), testOdmor.getStartDate(),true);
+        radnik.deductVacationDays(testOdmor.getWorkingDaysUsed(), testOdmor.getStartDate(), true);
 
         System.out.println("\n ODOBREN ODMOR: " + testOdmor.getWorkingDaysUsed() + "radnih dana u oktobru (posle 30. juna)");
         System.out.println("NOVO STANJE NAKON SKIDANJA:");
@@ -148,7 +148,7 @@ public class TestUnit {
 
         if (uspehAžuriranja == true) {
             System.out.println("NOVO STANJE ODMORA JE TRAJNO SAČUVANO U SQL BAZI");
-        }else {
+        } else {
             System.out.println("GREŠKA PRI AŽURIRANJU BAZE");
         }
 
@@ -172,7 +172,7 @@ public class TestUnit {
         ArrayList<VacationRecord> tasicIstorija = dao.getVacationHistoryByEmployeeId(1);
         System.out.println("Ukupno pronađeno odobrenih odmora u bazi: " + tasicIstorija.size());
 
-        for (VacationRecord vr : tasicIstorija){
+        for (VacationRecord vr : tasicIstorija) {
             System.out.println(" ->Period: " + vr.getFormattedDate(vr.getStartDate()) + "do" + vr.getFormattedDate(vr.getEndDate()) +
                     "| Dana: " + vr.getWorkingDaysUsed() + "| Tip: " + vr.getVacationType() + "| Napomena: " + vr.getNote());
         }
@@ -183,7 +183,7 @@ public class TestUnit {
         ArrayList<Employee> stariOdmoriLista = supervisor.getEmployeesWithExpiringOldVacation();
         System.out.println("\n RADNICI KOJI IMAJU NEISKORIŠĆEN STARI ODMOR: " + stariOdmoriLista.size());
 
-        for (Employee e : stariOdmoriLista){
+        for (Employee e : stariOdmoriLista) {
             System.out.println("  -> " + e.getFullName() + " | Preostalo starog odmora: " + e.getOldVacation() + "dana!");
 
         }
@@ -202,8 +202,6 @@ public class TestUnit {
         System.out.println(" -> 2. Vrhovni šef na krovu firme: " + vrhovniSef.getFullName() + " (" + vrhovniSef.getJobPosition() + ") ");
 
 
-
-
         // ========================================================
         // TEST USE CASE: ŠEF JE NA BOLOVANJU, KO GA MENJA?
         // ========================================================
@@ -211,13 +209,13 @@ public class TestUnit {
         System.out.println("\n--- TEST: DELEGIRANJE KAD JE ŠEF NA BOLOVANJU ---");
 
         Employee stefan = null;
-        for (Employee e : dbStaff){
-            if (e.getEmployeeId() == 22){
+        for (Employee e : dbStaff) {
+            if (e.getEmployeeId() == 22) {
                 stefan = e;
                 break;
             }
         }
-        if (stefan != null){
+        if (stefan != null) {
             stefan.setOnLeave(true);
 
             stefan.setDeputyId(23);
@@ -230,8 +228,11 @@ public class TestUnit {
         }
 
 
-
-
+        // ========================================================
+        // TESTIRAMO GENERISANJE PRAVOG WORD UGOVORA (.docx)
+        // ========================================================
+        System.out.println("\n--- GENERIŠEMO PRAVI WORD UGOVOR O RADU ---");
+        docEngine.generateEmploymentContractDocx(radnik, firma);
     }
 }
 

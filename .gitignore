@@ -67,6 +67,8 @@ logs/
 *.iws
 *.ipr
 out/
+lib/
+*.jar
 
 # NetBeans folderi
 nbproject/
