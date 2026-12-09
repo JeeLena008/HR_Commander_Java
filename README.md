@@ -28,7 +28,7 @@
 - [x] **Statutory Date Logic:** Automated contract date assignment bypassing weekends and official Serbian holidays.
 - [x] **Tooling & Build System:** Full transition to IntelliJ IDEA with Maven dependencies (`mysql-connector-j`).
 
-### 🟡 PHASE 2: Live Supervisor & Deadline Monitoring (Current)
+### 🟡 PHASE 2: Live Supervisor & Deadline Monitoring (Completed)
 - [x] **In-Memory Collection Engine:** DAO mapping SQL result sets into dynamic `ArrayList<Employee>`.
 - [x] **Multi-Tier Contract Expiry Sensors:**
     - [x] `Upcoming` (31–60 days ahead / Planning stage)
@@ -40,16 +40,16 @@
     - [x] Professional Driving License & Tachograph Card tracking.
     - [x] Identification Card (Lična karta) expiry dates.
 
-### 🔵 PHASE 3: Vacation Accrual & Usage Engine (Next Step)
+### 🔵 PHASE 3: Vacation Accrual & Usage Engine (Completed)
 - [x] **Relational Vacation Schema:** Create `vacation_records` table to track fragmented leaves (*seckanje odmora*).
-- [ ] **Accrual Logic:** Automated entitlement calculation based on months worked (1.66 days/month).
+- [x] **Accrual Logic:** Automated entitlement calculation based on months worked (1.66 days/month).
 - [x] **Company Exception Engine:** Legal tracking vs. internal agreement allowing old vacation usage past June 30th.
-- [ ] **Automated Vacation Decisions:** Instant legal draft generation (*Rešenje o godišnjem odmoru*) replacing manual Word templates.
+- [x] **Automated Vacation Decisions:** Instant legal draft generation (*Rešenje o godišnjem odmoru*) replacing manual Word templates.
 
-### 🟣 PHASE 4: Contract & Annex Generation Engine
-- [ ] **Dynamic Document Generator:** Replacing multi-template Word Mail Merge with single-source templates.
+### 🟣 PHASE 4: Contract & Annex Generation Engine (Current)
+- [x] **Dynamic Document Generator:** Replacing multi-template Word Mail Merge with single-source templates.
 - [ ] **Supported Contracts:** Fixed-term, Permanent, and Addendums (Aneksi ugovora).
-- [ ] **Smart Date Formatter:** Native Serbian date formatting (`dd.MM.yyyy.`) eliminating redundant spreadsheet text columns.
+- [x] **Smart Date Formatter:** Native Serbian date formatting (`dd.MM.yyyy.`) eliminating redundant spreadsheet text columns.
 
 ### 🟠 PHASE 5: Monthly Payroll Addendum & Event Log
 - [ ] **Monthly Variations Log:** Tracking wage garnishments (*Izvršitelji*), sick leaves (*Bolovanja*), and mutual terminations (*Sporazumni raskidi*).
