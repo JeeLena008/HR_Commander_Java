@@ -17,8 +17,265 @@
     * **Security:** Externalized configuration (`config.properties`) isolated via `.gitignore`.
     * **Localization:** Native Serbian Latin (Š, Đ, Č, Ć, Ž) encoding via UTF-8 database and runtime streams.
 
+
 ---
 
+## 💻 Enterprise Runtime & Technology Stack
+
+```mermaid
+flowchart LR
+    subgraph APP [HR Commander Application Layer]
+        direction TB
+        UI["Main Entry / Test Sandbox\n(HR_Commander.java / TestUnit.java)"]
+        Services["Service Engines\n(Supervisor, DocumentEngine)"]
+        Models["Domain Models & Entities\n(Employee Hierarchy, Contractor, Company)"]
+        DAO["Data Access Layer\n(EmployeeDAO.java)"]
+        Utils["Statutory Utilities\n(SerbianHolidays, DatabaseConnection)"]
+        
+        UI --> Services
+        Services --> Models
+        Services --> DAO
+        DAO --> Utils
+    end
+
+    subgraph RUNTIME [Java & External Libraries]
+        direction TB
+        JDK["Java Core Platform\n(JDK 17 / JDK 24)"]
+        POI["Apache POI 5.2.5\n(OpenXML Word .docx Engine)"]
+        JDBC["MySQL Connector/J\n(JDBC 8.0 Driver)"]
+    end
+
+    subgraph INFRA [Infrastructure & Storage]
+        direction TB
+        MySQL_DB[("MySQL 8.0 Server\n(hr_commander_db)")]
+        Disk[("File System Storage\n(/templates/ & /generated_docs/)")]
+    end
+
+    DAO --> JDBC --> MySQL_DB
+    Services --> POI --> Disk
+    Models --> JDK
+```
+
+---
+
+## 🏛️ System Architecture & Statutory Data Flow
+
+```mermaid
+flowchart TD
+    %% 1. PERSISTENCE LAYER
+    subgraph Data_Layer [Data & Persistence Tier]
+        Config["config.properties\n(Isolated DB Credentials)"] -.-> DBConn["DatabaseConnection\n(Secure JDBC Singleton)"]
+        DBConn --> MySQL[("MySQL Database\n(hr_commander_db)")]
+        MySQL <--> DAO["EmployeeDAO\n(Direct Relational Mapping)"]
+    end
+
+    %% 2. BUSINESS SUPERVISION & CALENDAR
+    subgraph Service_Layer [Business Logic & Supervision Tier]
+        DAO --> StaffList["In-Memory Staff Collection\n(ArrayList&lt;Employee&gt;)"]
+        Holidays["SerbianHolidays\n(Statutory Calendar 2026/2027)"] -.-> StaffList
+        StaffList --> Supervisor["Supervisor Engine\n- Multi-tier Deadline Sensors\n- Chain of Command & Delegation\n- Statutory 24-Month Monitor"]
+    end
+
+    %% 3. STATUTORY DOCUMENT FACTORY
+    subgraph Document_Factory [Statutory Document Factory Tier]
+        Templates[("External Templates\n(/templates/)\n- resenje_odmor_sablon.txt\n- ugovor_o_radu_sablon.docx")] --> DocEngine["DocumentEngine\n(Apache POI & NIO Parser)"]
+        StaffList --> DocEngine
+        DocEngine --> GenDocs[("Generated Dossier Archive\n(/generated_docs/)\n- Rešenje_*.txt\n- Ugovor_*.docx")]
+    end
+```
+
+---
+
+## 📐 Domain Class Hierarchy & Statutory Blueprint (UML)
+
+```mermaid
+classDiagram
+    %% 1. FORMAL STATUTORY INTERFACES
+    class Drivable {
+        <<interface>>
+        +getLicenseExpiryDate() LocalDate
+        +getTachographExpiryDate() LocalDate
+    }
+    class Licensable {
+        <<interface>>
+        +workWithLicense() void
+        +getLicenseNumber() String
+    }
+    class MachineOperatable {
+        <<interface>>
+        +getMachineCertificateExpiry() LocalDate
+    }
+
+    %% 2. INDEPENDENT DOMAIN ENTITIES
+    class CompanyProfile {
+        -int id
+        -String companyName
+        -String city
+        -String address
+        -String directorName
+        -String pib
+        -String mb
+        +getCompanyName() String
+        +getDirectorName() String
+        +getPib() String
+        +getMb() String
+    }
+
+    class VacationRecord {
+        -int id
+        -int employeeId
+        -LocalDate startDate
+        -LocalDate endDate
+        -int workingDaysUsed
+        -String vacationType
+        -LocalDate decisionDate
+        -LocalDate returnToWorkDate
+        -String note
+        +getWorkingDaysUsed() int
+        +getFormattedDate(date) String
+    }
+
+    class Contractor {
+        -String fullName
+        -String personalId
+        -String profession
+        -String jobPosition
+        -double contractAmount
+        -LocalDate medicalExamDate
+        -LocalDate safetyTrainingDate
+        +getMedicalExamDate() LocalDate
+        +getSafetyTrainingDate() LocalDate
+    }
+
+    %% 3. MASTER ABSTRACT ROOT (Employee - 27 Domain Attributes)
+    class Employee {
+        <<abstract>>
+        #String fullName
+        #String personalId
+        #String address
+        #String city
+        #String phone
+        #String profession
+        #Integer managerId
+        #Integer deputyId
+        #boolean isLegalSignatory
+        #Integer jobId
+        #Integer reportsToPositionId
+        #String activeContractNumber
+        #LocalDate contractStartDate
+        #LocalDate contractEndDate
+        #boolean isPermanent
+        #boolean isActive
+        #LocalDate medicalExamDate
+        #LocalDate safetyTrainingDate
+        #LocalDate idCardExpiry
+        #LocalDate drivingLicenseExpiry
+        #LocalDate tachographCardExpiry
+        #double individual_salary
+        #int oldVacation
+        #int newVacation
+        #int daysOfVacationUsed
+        +calculateFinalSalary()* double
+        +calculateCurrentVacation() double
+        +calculateRemainingVacation() int
+        +deductVacationDays(days, startDate, allowGracePeriod) void
+        +isReadyForEmploymentContract() boolean
+        +isTimeForPermanentContract() boolean
+        +generateContractNumber() String
+        +getFormattedDate(date) String
+        +isContractExpired() boolean
+        +isContractCritical() boolean
+        +isContractUrgent() boolean
+        +isMedicalExpired() boolean
+        +isBzrExpired() boolean
+        +isDriverLicenseExpired() boolean
+        +isTachographExpired() boolean
+    }
+
+    %% 4. SPECIALIZED SUBCLASSES (Actual System Hierarchy)
+    class TruckDriver {
+        -double perDiemAmount
+        -LocalDate licenseExpiryDate
+        -LocalDate tachographExpiryDate
+        +calculateFinalSalary() double
+        +getLicenseExpiryDate() LocalDate
+        +getTachographExpiryDate() LocalDate
+    }
+    class OfficeWorker {
+        -LocalDate licenseExpiryDate
+        +calculateFinalSalary() double
+        +getLicenseExpiryDate() LocalDate
+        +getTachographExpiryDate() LocalDate
+    }
+    class FleetManager {
+        -LocalDate licenseExpiryDate
+        +calculateFinalSalary() double
+        +getLicenseExpiryDate() LocalDate
+        +getTachographExpiryDate() LocalDate
+    }
+    class TransportManager {
+        +calculateFinalSalary() double
+    }
+    class Engineer {
+        -double projectBonus
+        +calculateFinalSalary() double
+        +calculateCurrentVacation() double
+    }
+    class MachineryOperator {
+        -double perDiemAmount
+        +calculateFinalSalary() double
+    }
+    class Management {
+        -double managementBonus
+        +calculateFinalSalary() double
+    }
+
+    %% 5. SERVICES & DATA ACCESS
+    class HR_Commander {
+        +main(args) void
+    }
+    class Supervisor {
+        -ArrayList~Employee~ staffList
+        +getDirectBoss(emp) Employee
+        +getUltimateBoss(emp) Employee
+        +getActingBoss(emp) Employee
+        +getExpiredComplianceAlerts() ArrayList
+        +getCriticalAlerts() ArrayList
+    }
+    class DocumentEngine {
+        +generateVacationDecision(emp, vac, company) String
+        +generateEmploymentContractDocx(emp, company) String
+    }
+    class EmployeeDAO {
+        +getAllEmployeesFromDB() ArrayList
+        +updateEmployeeVacationBalance(emp) boolean
+        +getCompanyProfileFromDB() CompanyProfile
+        +getVacationHistoryByEmployeeId(id) ArrayList
+    }
+
+    %% INHERITANCE
+    Employee <|-- TruckDriver : Extends
+    Employee <|-- OfficeWorker : Extends
+    Employee <|-- FleetManager : Extends
+    Employee <|-- TransportManager : Extends
+    Employee <|-- Engineer : Extends
+    Employee <|-- MachineryOperator : Extends
+    Employee <|-- Management : Extends
+
+    %% INTERFACE IMPLEMENTATIONS (Exact match to Java code)
+    Drivable <|.. TruckDriver : Implements
+    Drivable <|.. OfficeWorker : Implements
+    Drivable <|.. FleetManager : Implements
+
+    %% ASSOCIATIONS
+    Employee o-- VacationRecord : Aggregates
+    Supervisor ..> Employee : Audits
+    DocumentEngine ..> Employee : Populates Acts
+    DocumentEngine ..> CompanyProfile : Pulls Legal Head
+    EmployeeDAO ..> Employee : Maps Records
+    HR_Commander --> Supervisor : Coordinates
+    HR_Commander --> DocumentEngine : Dispatches
+```
 ## 🗺️ Master Roadmap & Development Backlog
 
 ### 🟢 PHASE 1: Core Foundation & Infrastructure (Completed)

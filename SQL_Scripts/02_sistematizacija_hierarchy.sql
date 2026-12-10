@@ -6,7 +6,7 @@
 
 -- Step 1: Add parent position reference to model organizational systematization
 ALTER TABLE job_positions
-    ADD COLUMN reports_to_position_id INT DEFAULT NULL;
+ADD COLUMN reports_to_position_id INT DEFAULT NULL;
 
 -- Step 2: Route operational roles (Drivers, Machinery Operators) to Fleet Manager (ID: 7)
 UPDATE job_positions
