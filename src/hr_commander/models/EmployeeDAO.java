@@ -272,6 +272,37 @@ public class EmployeeDAO {
         return history;
     }
 
+    /**
+     * Inserts a generated document record (file path, type, and status) into MySQL database.
+     *
+     * @param employeeId target employee database ID
+     * @param docType    statutory document classification, e.g., 'UGOVOR', 'ANEKS'
+     * @param docNumber  official protocol or contract number
+     * @param filePath   relative disk storage path to file
+     * @return true if successfully persisted, false otherwise
+     */
+    public boolean insertDocumentRecord(int employeeId, String docType, String docNumber, String filePath){
+
+        String sql = "INSERT INTO employee_documents " +
+                     "(employee_id, document_type, document_number, file_path, status) " +
+                     "VALUES (?, ?, ?, ?, 'CEKA_POTPIS')";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setInt(1, employeeId);
+            pstmt.setString(2, docType);
+            pstmt.setString(3, docNumber);
+            pstmt.setString(4, filePath);
+
+            int rowsInserted = pstmt.executeUpdate();
+            return rowsInserted > 0;
+
+        }catch (SQLException e){
+            System.out.println("GREŠKA pri upisu dokumenta u bazu: " + e.getMessage());
+            return false;
+        }
+    }
 
 
 }

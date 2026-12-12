@@ -7,7 +7,6 @@ import hr_commander.models.*;
 import java.time.LocalDate;
 
 
-
 /**
  * Main Testing Class
  */
@@ -229,10 +228,22 @@ public class TestUnit {
 
 
         // ========================================================
-        // TESTIRAMO GENERISANJE PRAVOG WORD UGOVORA (.docx)
+        // 📜 TEST: GENERIŠEMO WORD UGOVOR I UPISUJEMO GA U BAZU
         // ========================================================
-        System.out.println("\n--- GENERIŠEMO PRAVI WORD UGOVOR O RADU ---");
-        docEngine.generateEmploymentContractDocx(radnik, firma);
+        System.out.println("\n--- GENERIŠEMO PRAVI WORD UGOVOR I BELEŽIMO U BAZI ---");
+        String putanjaUgovora = docEngine.generateEmploymentContractDocx(radnik, firma);
+
+        boolean uspehUpisa = dao.insertDocumentRecord(
+                radnik.getEmployeeId(),
+                "UGOVOR",
+                radnik.getActiveContractNumber(),
+                putanjaUgovora
+        );
+        if (uspehUpisa) {
+            System.out.println("USPEH: Putanja ugovora i status 'CEKA POTPIS' uspešno sačuvani u MySQL bazi!");
+        } else {
+            System.out.println("GREŠKA pri upisu dokumenta u bazu!");
+        }
     }
 }
 
