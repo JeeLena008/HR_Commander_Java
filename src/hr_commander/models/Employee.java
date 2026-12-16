@@ -191,6 +191,14 @@ public abstract class Employee {
         this.phone = phone;
     }
 
+    public String getProfession() {
+        return profession;
+    }
+
+    public void setProfession(String profession) {
+        this.profession = profession;
+    }
+
     /**
      * @param IdCardExpiry sets Id card expiry
      */
@@ -377,6 +385,13 @@ public abstract class Employee {
         this.contractEndDate = date;
     }
 
+    public LocalDate getProbationEndDate() {
+        return probationEndDate;
+    }
+
+    public void setProbationEndDate(LocalDate probationEndDate) {
+        this.probationEndDate = probationEndDate;
+    }
     //===============================================
     //GETTERS AND SETTERS - GROUP 3: HEALTH & SAFETY
     //===============================================

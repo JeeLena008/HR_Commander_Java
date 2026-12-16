@@ -244,7 +244,42 @@ public class TestUnit {
         } else {
             System.out.println("GREŠKA pri upisu dokumenta u bazu!");
         }
+
+        // ====================
+        // TEST: ONBOARDING
+        // ====================
+
+        System.out.println("\n--- ZAPOŠLJAVAMO NOVOG RADNIKA: MARKO MARKOVIĆ ---");
+
+        Engineer noviRadnik = new Engineer(
+                15000.0,
+                "MARKO MARKOVIĆ",
+                "1505995710025",
+                120000.0,
+                "100526/26",
+                LocalDate.of(2026, 6, 1),
+                LocalDate.of(2026, 12, 1),
+                false
+        );
+
+        noviRadnik.setAddress("Bulevar Kralja Aleksandra 150");
+        noviRadnik.setCity("Beograd");
+        noviRadnik.setPhone("0641234567");
+        noviRadnik.setProfession("Diplomirani građevinski inženjer");
+        noviRadnik.setJobId(3);
+        noviRadnik.setContractStatus("ODREĐENO");
+        noviRadnik.setActive(true);
+
+        boolean uspehUnosa = dao.insertEmployee(noviRadnik);
+
+        if (uspehUnosa) {
+
+            System.out.println(" USPEH: MARKO MARKOVIĆ JE USPEŠNO ZAPOSLEN I UPISAN U MySQL BAZU. ");
+        } else {
+            System.out.println("GREŠKA PRI ZAPOŠLJAVANJU RADNIKA. ");
+
+
+        }
     }
+
 }
-
-

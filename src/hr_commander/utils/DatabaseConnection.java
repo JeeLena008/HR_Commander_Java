@@ -10,16 +10,16 @@ import java.util.Properties;
  * Secure class for database connection
 */
 
-public class DatabaseConnection{
-    
+public class DatabaseConnection {
+
     private static final String URL = "jdbc:mysql://localhost:3306/hr_commander_db?useUnicode=true&characterEncoding=UTF8";
     private static final String USER = "root";
-    
+
     /**
      * Establishes connection using the password from config.properties.
-     * 
+     *
      * @return Connection objekat (connection object)
-     * 
+     *
      */
     
     public static Connection getConnection(){

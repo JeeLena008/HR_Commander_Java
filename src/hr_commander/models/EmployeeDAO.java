@@ -105,7 +105,7 @@ public class EmployeeDAO {
                 emp.setTachographCardExpiry(toLocalDate(rs.getDate("tachograph_card_expiry")));
 
                 emp.setManagerId(rs.getObject("manager_id") != null ? rs.getInt("manager_id") : null);
-                emp.setJobId(rs.getObject("job_id") !=null ? rs.getInt("job_id") : null);
+                emp.setJobId(rs.getObject("job_id") != null ? rs.getInt("job_id") : null);
                 emp.setReportsToPositionId(rs.getObject("reports_to_position_id") != null ? rs.getInt("reports_to_position_id") : null);
                 emp.setLegalSignatory(rs.getBoolean("is_legal_signatory"));
 
@@ -166,13 +166,14 @@ public class EmployeeDAO {
             return false;
         }
     }
+
     /**
      * Updates an employee's vacation balance in MySQL database after leave deduction.
      *
      * @param emp employee with updated vacation balance
      * @return true if update succeeded
      */
-    public boolean updateEmployeeVacationBalance(Employee emp){
+    public boolean updateEmployeeVacationBalance(Employee emp) {
         String sql = "UPDATE employees SET " +
                 "old_vacation = ?, " +
                 "new_vacation = ?, " +
@@ -180,7 +181,7 @@ public class EmployeeDAO {
                 "WHERE id = ?";
 
         try (Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, emp.getOldVacation());
             pstmt.setInt(2, emp.getNewVacation());
@@ -190,7 +191,7 @@ public class EmployeeDAO {
             int rowsUpdated = pstmt.executeUpdate();
             return rowsUpdated > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("GREŠKA pri ažuriranju stanja odmora: " + e.getMessage());
             return false;
         }
@@ -199,12 +200,12 @@ public class EmployeeDAO {
     // COMPANY PROFILE OPERATIONS
     // ==========================
 
-    public CompanyProfile getCompanyProfileFromDB(){
+    public CompanyProfile getCompanyProfileFromDB() {
         String sql = "SELECT * FROM company_profile LIMIT 1";
 
         try (Connection conn = DatabaseConnection.getConnection();
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(sql)) {
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
             if (rs.next()) {
 
                 int id = rs.getInt("id");
@@ -218,8 +219,7 @@ public class EmployeeDAO {
                 return new CompanyProfile(id, name, city, address, director, pib, mb);
             }
 
-        }
-        catch (SQLException e){
+        } catch (SQLException e) {
 
             System.out.println("GREŠKA PRI ČITANJU PROFILA FIRME IZ BAZE: " + e.getMessage());
 
@@ -237,13 +237,13 @@ public class EmployeeDAO {
      * @return list of VacationRecord objects
      */
 
-    public ArrayList<VacationRecord> getVacationHistoryByEmployeeId(int employeeId){
+    public ArrayList<VacationRecord> getVacationHistoryByEmployeeId(int employeeId) {
         ArrayList<VacationRecord> history = new ArrayList<>();
 
         String sql = "SELECT * FROM vacation_records WHERE employee_id = ? ORDER BY start_date DESC";
 
         try (Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement(sql)){
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, employeeId);
 
@@ -265,7 +265,7 @@ public class EmployeeDAO {
 
                 }
             }
-        }catch (SQLException e){
+        } catch (SQLException e) {
 
             System.out.println("GREŠKA pri citanju istorije odmora: " + e.getMessage());
         }
@@ -281,14 +281,14 @@ public class EmployeeDAO {
      * @param filePath   relative disk storage path to file
      * @return true if successfully persisted, false otherwise
      */
-    public boolean insertDocumentRecord(int employeeId, String docType, String docNumber, String filePath){
+    public boolean insertDocumentRecord(int employeeId, String docType, String docNumber, String filePath) {
 
         String sql = "INSERT INTO employee_documents " +
-                     "(employee_id, document_type, document_number, file_path, status) " +
-                     "VALUES (?, ?, ?, ?, 'CEKA_POTPIS')";
+                "(employee_id, document_type, document_number, file_path, status) " +
+                "VALUES (?, ?, ?, ?, 'CEKA_POTPIS')";
 
         try (Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setInt(1, employeeId);
             pstmt.setString(2, docType);
@@ -298,9 +298,79 @@ public class EmployeeDAO {
             int rowsInserted = pstmt.executeUpdate();
             return rowsInserted > 0;
 
-        }catch (SQLException e){
+        } catch (SQLException e) {
             System.out.println("GREŠKA pri upisu dokumenta u bazu: " + e.getMessage());
             return false;
+        }
+    }
+
+    /**
+     * Inserts a brand new employee record into MySQL database during onboarding.
+     *
+     * @param emp fully populated Employee domain object
+     * @return true if successfully inserted, false otherwise
+     */
+
+    public boolean insertEmployee(Employee emp) {
+        String sql = "INSERT INTO employees (" +
+                "full_name, personal_id, address, city, phone_number, " +
+                "profession, job_id, individual_salary, contract_status, contract_number, " +
+                "contract_start_date, contract_end_date, probation_end_date, is_active, manager_id" + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, emp.getFullName());
+            pstmt.setString(2, emp.getPersonalId());
+            pstmt.setString(3, emp.getAddress());
+            pstmt.setString(4, emp.getCity());
+            pstmt.setString(5, emp.getPhone());
+            pstmt.setString(6, emp.getProfession());
+
+            if (emp.getJobId() != null) {
+                pstmt.setInt(7, emp.getJobId());
+            } else {
+                pstmt.setNull(7, Types.INTEGER);
+            }
+
+            pstmt.setDouble(8, emp.getIndividualSalary());
+
+            pstmt.setString(9, emp.getContractStatus());
+            pstmt.setString(10, emp.getActiveContractNumber());
+
+            if (emp.getContractStartDate() != null) {
+                pstmt.setDate(11, java.sql.Date.valueOf(emp.getContractStartDate()));
+            } else {
+                pstmt.setNull(11, Types.DATE);
+            }
+
+            if (emp.getContractEndDate() != null) {
+                pstmt.setDate(12, java.sql.Date.valueOf(emp.getContractEndDate()));
+            } else {
+                pstmt.setNull(12, Types.DATE);
+            }
+
+            if (emp.getProbationEndDate() != null) {
+                pstmt.setDate(13, java.sql.Date.valueOf(emp.getProbationEndDate()));
+            } else {
+                pstmt.setNull(13, Types.DATE);
+            }
+
+            pstmt.setBoolean(14, emp.isActive());
+
+            if (emp.getManagerId() != null) {
+                pstmt.setInt(15, emp.getManagerId());
+            } else {
+                pstmt.setNull(15, Types.INTEGER);
+            }
+
+            int rowsInserted = pstmt.executeUpdate();
+            return rowsInserted > 0;
+
+        } catch (SQLException e) {
+            System.out.println("GREŠKA PRI UNOSU NOVOG RADNIKA U BAZU: " + e.getMessage());
+            return false;
+
+
         }
     }
 
