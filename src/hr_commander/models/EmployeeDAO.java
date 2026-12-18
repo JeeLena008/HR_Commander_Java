@@ -317,7 +317,7 @@ public class EmployeeDAO {
                 "profession, job_id, individual_salary, contract_status, contract_number, " +
                 "contract_start_date, contract_end_date, probation_end_date, is_active, manager_id" + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             pstmt.setString(1, emp.getFullName());
             pstmt.setString(2, emp.getPersonalId());
@@ -364,6 +364,14 @@ public class EmployeeDAO {
             }
 
             int rowsInserted = pstmt.executeUpdate();
+            if (rowsInserted > 0){
+                try (ResultSet generatedKeys = pstmt.getGeneratedKeys()){
+                    if (generatedKeys.next()){
+                        emp.setEmployeeId(generatedKeys.getInt(1));
+                    }
+                }
+            }
+
             return rowsInserted > 0;
 
         } catch (SQLException e) {

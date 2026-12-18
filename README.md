@@ -183,6 +183,8 @@ classDiagram
         +isTimeForPermanentContract() boolean
         +generateContractNumber() String
         +getFormattedDate(date) String
+        +getProbationEndDate() LocalDate
+        +getProfession() String
         +isContractExpired() boolean
         +isContractCritical() boolean
         +isContractUrgent() boolean
@@ -249,6 +251,7 @@ classDiagram
     class EmployeeDAO {
         +getAllEmployeesFromDB() ArrayList
         +updateEmployeeVacationBalance(emp) boolean
+        +insertEmployee(emp) boolean
         +getCompanyProfileFromDB() CompanyProfile
         +getVacationHistoryByEmployeeId(id) ArrayList
     }

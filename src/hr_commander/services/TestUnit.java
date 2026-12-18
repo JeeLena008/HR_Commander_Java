@@ -253,8 +253,8 @@ public class TestUnit {
 
         Engineer noviRadnik = new Engineer(
                 15000.0,
-                "MARKO MARKOVIĆ",
-                "1505995710025",
+                "PETAR PERIĆ",
+                "1505995710028",
                 120000.0,
                 "100526/26",
                 LocalDate.of(2026, 6, 1),
@@ -273,11 +273,19 @@ public class TestUnit {
         boolean uspehUnosa = dao.insertEmployee(noviRadnik);
 
         if (uspehUnosa) {
+            System.out.println("USPEH: " + noviRadnik.getFullName() + " JE USPEŠNO ZAPOSLEN I UPISAN U BAZU! (ID: " + noviRadnik.getEmployeeId() + ")");
 
-            System.out.println(" USPEH: MARKO MARKOVIĆ JE USPEŠNO ZAPOSLEN I UPISAN U MySQL BAZU. ");
-        } else {
-            System.out.println("GREŠKA PRI ZAPOŠLJAVANJU RADNIKA. ");
+            String putanjaUgovoraMarko = docEngine.generateEmploymentContractDocx(noviRadnik, firma);
 
+            boolean uspehDokumenta = dao.insertDocumentRecord(noviRadnik.getEmployeeId(), "UGOVOR", noviRadnik.getActiveContractNumber(), putanjaUgovoraMarko);
+
+            if (uspehDokumenta) {
+                System.out.println("USPEH: Word ugovor za RADNIKA je kreiran i zaveden u MySQL bazi sa statusom 'CEKA_POTPIS'!");
+
+            }
+
+        }else {
+            System.out.println("GREŠKA PRI ZAPOŠLJAVANJU RADNIKA!");
 
         }
     }
